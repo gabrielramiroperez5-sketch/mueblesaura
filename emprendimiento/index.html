@@ -1,12 +1,159 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>emprendimiento</title>
+    <title>AURA | Muebles Minimalistas & Lujo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+
+    <header class="header">
+        <a href="#" class="logo">AURA<span>.</span></a>
+        <nav class="nav">
+            <a href="#coleccion">Colección</a>
+            <a href="#esencia">Esencia</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="subtitle">Diseño Atemporal</p>
+            <h1>La belleza reside en la <em>esencia</em></h1>
+            <p class="description">Muebles minimalistas esculpidos con materiales nobles para transformar tus espacios en santuarios de calma y sofisticación.</p>
+            <a href="#coleccion" class="btn-primary">Explorar Colección</a>
+        </div>
+    </section>
+
+    <section id="coleccion" class="coleccion">
+        <div class="section-header">
+            <p class="subtitle">Selección Exclusiva</p>
+            <h2>Piezas de Autor</h2>
+        </div>
+
+        <div class="grid-productos">
+            <!-- Tarjeta 1 -->
+            <article class="card-flip">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-img">
+                            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80" alt="Sofá Modular Calma">
+                        </div>
+                        <div class="card-info">
+                            <h3>Sofá Modular Calma</h3>
+                            <p class="material">Lino belga y estructura de roble</p>
+                            <p class="price">Desde $1,450</p>
+                            <a href="#detalle-1" class="btn-detalle">Ver detalle</a>
+                        </div>
+                    </div>
+                    <div class="card-back" id="detalle-1" style="background-image: url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80');">
+                        <div class="card-back-overlay">
+                            <p class="subtitle">Especificaciones</p>
+                            <h3>Sofá Modular Calma</h3>
+                            <p class="detalle-desc">Tapizado en lino belga antimanchas con espuma de alta resiliencia. Módulos reconfigurables para adaptarse a cualquier sala.</p>
+                            <ul class="detalle-specs">
+                                <li><strong>Dimensiones:</strong> 260 x 95 x 74 cm</li>
+                                <li><strong>Estructura:</strong> Roble macizo secado al horno</li>
+                                <li><strong>Garantía:</strong> 5 años estructural</li>
+                            </ul>
+                            <p class="price">Desde $1,450</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Tarjeta 2 -->
+            <article class="card-flip">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-img">
+                            <img src="https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=800&q=80" alt="Mesa de Centro Minimalista">
+                        </div>
+                        <div class="card-info">
+                            <h3>Mesa Travertino</h3>
+                            <p class="material">Piedra natural pulida a mano</p>
+                            <p class="price">Desde $680</p>
+                            <a href="#detalle-2" class="btn-detalle">Ver detalle</a>
+                        </div>
+                    </div>
+                    <div class="card-back" id="detalle-2" style="background-image: url('https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=800&q=80');">
+                        <div class="card-back-overlay">
+                            <p class="subtitle">Especificaciones</p>
+                            <h3>Mesa Travertino</h3>
+                            <p class="detalle-desc">Esculpida a partir de bloques de travertino natural con sellado mate hidrofóbico para protegerla de manchas cotidianas.</p>
+                            <ul class="detalle-specs">
+                                <li><strong>Dimensiones:</strong> 120 x 70 x 35 cm</li>
+                                <li><strong>Material:</strong> Piedra travertino poro abierto</li>
+                                <li><strong>Acabado:</strong> Pulido artesanal mate</li>
+                            </ul>
+                            <p class="price">Desde $680</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Tarjeta 3 -->
+            <article class="card-flip">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-img">
+                            <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=800&q=80" alt="Butaca Escultural">
+                        </div>
+                        <div class="card-info">
+                            <h3>Butaca Escultural</h3>
+                            <p class="material">Bouclé marfil y madera nogal</p>
+                            <p class="price">Desde $520</p>
+                            <a href="#detalle-3" class="btn-detalle">Ver detalle</a>
+                        </div>
+                    </div>
+                    <div class="card-back" id="detalle-3" style="background-image: url('https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=800&q=80');">
+                        <div class="card-back-overlay">
+                            <p class="subtitle">Especificaciones</p>
+                            <h3>Butaca Escultural</h3>
+                            <p class="detalle-desc">Diseño envolvente que fusiona ergonomía y arte. El tejido bouclé aporta calidez táctil y un contraste visual refinado.</p>
+                            <ul class="detalle-specs">
+                                <li><strong>Dimensiones:</strong> 78 x 82 x 76 cm</li>
+                                <li><strong>Base:</strong> Nogal americano sólido</li>
+                                <li><strong>Tapiz:</strong> Bouclé marfil de alto tráfico</li>
+                            </ul>
+                            <p class="price">Desde $520</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="esencia" class="esencia">
+        <div class="esencia-texto">
+            <p class="subtitle">Nuestra Filosofía</p>
+            <h2>Menos ruido, más presencia</h2>
+            <p>Cada curva y cada textura está pensada para perdurar. Trabajamos con artesanos locales y maderas seleccionadas para ofrecerte piezas que no solo decoran, sino que elevan tu día a día.</p>
+        </div>
+        <div class="esencia-imagen">
+            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=80" alt="Interior minimalista de lujo">
+        </div>
+    </section>
+
+    <footer id="contacto" class="footer">
+        <div class="footer-content">
+            <p class="quote">"El verdadero lujo no es tener más, sino rodearte únicamente de aquello que te inspira paz y propósito."</p>
+            <div class="footer-divider"></div>
+            <p class="brand-footer">AURA — Muebles Minimalistas & Lujo</p>
+            <p class="copyright">&copy; 2026 Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/59179394959?text=Hola%2C%20estoy%20interesado%20en%20sus%20muebles%20minimalistas%20y%20de%20lujo." class="whatsapp-btn" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+        <svg viewBox="0 0 32 32" class="whatsapp-icon" fill="currentColor">
+            <path d="M16 2a13 13 0 0 0-11 20l-2 7 7-2a13 13 0 1 0 6-25zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4A10.6 10.6 0 1 1 16 25.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.6 8.6 0 0 1-2.5-1.6 9.5 9.5 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.5c.2-.2.2-.3.3-.5s0-.4 0-.5-.7-1.7-1-2.3-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1.1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c.7.3 1.3.5 1.7.6a4.1 4.1 0 0 0 1.9.1 3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.4z"/>
+        </svg>
+        <span>WhatsApp</span>
+    </a>
+
 </body>
 </html>

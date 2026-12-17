@@ -1,0 +1,500 @@
+:root {
+    --bg-primary: #F8F6F2;
+    --bg-secondary: #EFECE6;
+    --text-dark: #1C1B1A;
+    --text-muted: #6E6A63;
+    --accent: #A68A64;
+    --accent-hover: #8C7351;
+    --white: #FFFFFF;
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-sans: 'Montserrat', sans-serif;
+    --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-dark);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Header */
+.header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 1.5rem 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(248, 246, 242, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(28, 27, 26, 0.06);
+    z-index: 100;
+}
+
+.logo {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--text-dark);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav {
+    display: flex;
+    gap: 2.5rem;
+}
+
+.nav a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    position: relative;
+    transition: var(--transition);
+}
+
+.nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--accent);
+    transition: var(--transition);
+}
+
+.nav a:hover {
+    color: var(--accent);
+}
+
+.nav a:hover::after {
+    width: 100%;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 6%;
+    background: linear-gradient(to right, rgba(248, 246, 242, 0.92) 35%, rgba(248, 246, 242, 0.25) 100%),
+                url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat;
+}
+
+.hero-content {
+    max-width: 620px;
+    animation: fadeUp 1.2s ease forwards;
+}
+
+.subtitle {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 6vw, 5.2rem);
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    color: var(--text-dark);
+}
+
+.hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+}
+
+.description {
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background-color: var(--text-dark);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 500;
+    border: 1px solid var(--text-dark);
+    transition: var(--transition);
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    color: var(--text-dark);
+}
+
+/* Colección */
+.coleccion {
+    padding: 7rem 6%;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 4.5rem;
+}
+
+.section-header h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 400;
+}
+
+.grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+}
+
+/* Tarjetas Flip 3D (Solo CSS) */
+.card-flip {
+    perspective: 1200px;
+    height: 520px;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.85s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+/* Gira 180° al tocar/hacer foco en "Ver detalle" y regresa al alejar el cursor */
+.card-flip:hover .card-inner:has(.btn-detalle:focus),
+.card-flip:hover .card-inner:has(.btn-detalle:active) {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+}
+
+/* Cara Frontal */
+.card-front {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-primary);
+}
+
+.card-img {
+    overflow: hidden;
+    flex: 1;
+    background-color: var(--bg-secondary);
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.card-flip:hover .card-img img {
+    transform: scale(1.05);
+}
+
+.card-info {
+    text-align: center;
+    padding: 1.5rem 1rem 1rem;
+}
+
+.card-info h3 {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+}
+
+.material {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+}
+
+.price {
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+}
+
+.btn-detalle {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.65rem 1.8rem;
+    border: 1px solid var(--text-dark);
+    color: var(--text-dark);
+    text-decoration: none;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 500;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.btn-detalle:hover {
+    background-color: var(--text-dark);
+    color: var(--white);
+}
+
+/* Cara Trasera (Detalle) */
+.card-back {
+    transform: rotateY(180deg);
+    background-size: cover;
+    background-position: center;
+    color: var(--white);
+}
+
+.card-back-overlay {
+    width: 100%;
+    height: 100%;
+    background: rgba(18, 17, 16, 0.82);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border: 1px solid rgba(166, 138, 100, 0.35);
+}
+
+.card-back-overlay h3 {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 400;
+    margin-bottom: 1.2rem;
+    color: var(--white);
+}
+
+.detalle-desc {
+    font-size: 0.88rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(248, 246, 242, 0.9);
+    margin-bottom: 1.8rem;
+}
+
+.detalle-specs {
+    list-style: none;
+    width: 100%;
+    margin-bottom: 1.8rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 1rem 0;
+}
+
+.detalle-specs li {
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: rgba(248, 246, 242, 0.85);
+    margin-bottom: 0.5rem;
+}
+
+.detalle-specs li:last-child {
+    margin-bottom: 0;
+}
+
+.detalle-specs strong {
+    color: var(--accent);
+    font-weight: 500;
+}
+
+/* Esencia */
+.esencia {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    align-items: center;
+    gap: 4rem;
+    padding: 6rem 6%;
+    background-color: var(--bg-secondary);
+}
+
+.esencia-texto h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 3.8vw, 3rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+}
+
+.esencia-texto p:last-child {
+    color: var(--text-muted);
+    font-weight: 300;
+    max-width: 480px;
+}
+
+.esencia-imagen {
+    overflow: hidden;
+    aspect-ratio: 16 / 11;
+}
+
+.esencia-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--text-dark);
+    color: var(--bg-primary);
+    padding: 5.5rem 6% 3rem;
+    text-align: center;
+}
+
+.footer-content {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.quote {
+    font-family: var(--font-serif);
+    font-size: clamp(1.4rem, 2.8vw, 2rem);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--bg-secondary);
+    margin-bottom: 2.5rem;
+}
+
+.footer-divider {
+    width: 60px;
+    height: 1px;
+    background-color: var(--accent);
+    margin: 0 auto 2rem;
+}
+
+.brand-footer {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+}
+
+.copyright {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Botón Flotante de WhatsApp */
+.whatsapp-btn {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #25D366;
+    color: var(--white);
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+    z-index: 999;
+    transition: var(--transition);
+}
+
+.whatsapp-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.whatsapp-btn:hover {
+    transform: translateY(-4px);
+    background-color: #1EBE5D;
+    box-shadow: 0 14px 30px rgba(37, 211, 102, 0.45);
+}
+
+/* Animación */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav {
+        gap: 1.2rem;
+    }
+
+    .nav a {
+        font-size: 0.7rem;
+    }
+
+    .hero {
+        background: linear-gradient(to bottom, rgba(248, 246, 242, 0.9), rgba(248, 246, 242, 0.75)),
+                    url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .whatsapp-btn span {
+        display: none;
+    }
+
+    .whatsapp-btn {
+        padding: 14px;
+        border-radius: 50%;
+    }
+}
