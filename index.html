@@ -37,7 +37,6 @@
         </div>
 
         <div class="grid-productos">
-            <!-- Tarjeta 1: Vestidor Walk-In -->
             <article class="card-flip" data-id="vestidor">
                 <div class="card-inner">
                     <div class="card-front">
@@ -68,7 +67,6 @@
                 </div>
             </article>
 
-            <!-- Tarjeta 2: Centro de Entretenimiento -->
             <article class="card-flip" data-id="centro-tv">
                 <div class="card-inner">
                     <div class="card-front">
@@ -99,7 +97,6 @@
                 </div>
             </article>
 
-            <!-- Tarjeta 3: Ropero Oscuro Minimalista -->
             <article class="card-flip" data-id="ropero-ebano">
                 <div class="card-inner">
                     <div class="card-front">
@@ -130,7 +127,6 @@
                 </div>
             </article>
 
-            <!-- Tarjeta 4: Mesa de Noche Geométrica -->
             <article class="card-flip" data-id="mesa-noche">
                 <div class="card-inner">
                     <div class="card-front">
@@ -161,7 +157,6 @@
                 </div>
             </article>
 
-            <!-- Tarjeta 5: Clóset & Tocador Premium -->
             <article class="card-flip" data-id="closet-tocador">
                 <div class="card-inner">
                     <div class="card-front">
@@ -192,7 +187,6 @@
                 </div>
             </article>
 
-            <!-- Tarjeta 6: Librero Escultural -->
             <article class="card-flip" data-id="librero">
                 <div class="card-inner">
                     <div class="card-front">
@@ -223,7 +217,6 @@
                 </div>
             </article>
 
-            <!-- Tarjeta 7: Escritorio Ejecutivo -->
             <article class="card-flip" data-id="escritorio">
                 <div class="card-inner">
                     <div class="card-front">
@@ -276,12 +269,10 @@
         </div>
     </footer>
 
-    <!-- Botón discreto para activar el Modo Edición -->
     <button type="button" id="toggle-admin" class="admin-toggle" title="Modificar precios o fotos desde la página">
         &#9998; Editar catálogo
     </button>
 
-    <!-- Panel Modal de Edición -->
     <div id="edit-modal" class="modal-backdrop" aria-hidden="true">
         <div class="modal-box">
             <div class="modal-header">
@@ -313,7 +304,6 @@
         </div>
     </div>
 
-    <!-- Botón Flotante de WhatsApp -->
     <a href="https://wa.me/59179394959?text=Hola%20AURA%20Cochabamba%2C%20estoy%20interesado%20en%20sus%20muebles%20minimalistas%20y%20de%20lujo." class="whatsapp-btn" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
         <svg viewBox="0 0 32 32" class="whatsapp-icon" fill="currentColor">
             <path d="M16 2a13 13 0 0 0-11 20l-2 7 7-2a13 13 0 1 0 6-25zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4A10.6 10.6 0 1 1 16 25.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.6 8.6 0 0 1-2.5-1.6 9.5 9.5 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.5c.2-.2.2-.3.3-.5s0-.4 0-.5-.7-1.7-1-2.3-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1.1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c.7.3 1.3.5 1.7.6a4.1 4.1 0 0 0 1.9.1 3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.4z"/>
@@ -324,6 +314,9 @@
     <script>
         (function () {
             const STORAGE_KEY = 'aura_cochabamba_catalogo_v1';
+            const SESSION_KEY = 'aura_admin_auth_v1';
+            const ADMIN_PIN = 'AURA2026';
+
             const toggleAdminBtn = document.getElementById('toggle-admin');
             const modal = document.getElementById('edit-modal');
             const closeModalBtn = document.getElementById('close-modal');
@@ -336,6 +329,21 @@
 
             let activeCard = null;
             let pendingImageData = null;
+
+            function isAuthenticated() {
+                return sessionStorage.getItem(SESSION_KEY) === 'ok';
+            }
+
+            function requestLogin() {
+                const pass = prompt('Acceso restringido — AURA Cochabamba\nIngresa la clave de administrador:');
+                if (pass === null) return false;
+                if (pass === ADMIN_PIN) {
+                    sessionStorage.setItem(SESSION_KEY, 'ok');
+                    return true;
+                }
+                alert('Clave incorrecta.');
+                return false;
+            }
 
             function loadSaved() {
                 try {
@@ -365,7 +373,6 @@
                 }
             }
 
-            // Cargar cambios guardados previamente
             const saved = loadSaved();
             document.querySelectorAll('.card-flip').forEach((card) => {
                 const id = card.dataset.id;
@@ -374,13 +381,9 @@
                 card.dataset.origPrice = card.querySelector('.editable-price').textContent;
                 card.dataset.origImage = imgEl.getAttribute('src');
 
-                if (saved[id]) {
-                    applyCardData(card, saved[id]);
-                }
+                if (saved[id]) applyCardData(card, saved[id]);
 
-                // Giro 180° al tocar "Ver detalle" y regreso al alejar el cursor
-                const btnDetalle = card.querySelector('.btn-detalle');
-                btnDetalle.addEventListener('click', (e) => {
+                card.querySelector('.btn-detalle').addEventListener('click', (e) => {
                     e.stopPropagation();
                     card.classList.add('is-flipped');
                 });
@@ -389,10 +392,9 @@
                     card.classList.remove('is-flipped');
                 });
 
-                // Abrir editor para esta tarjeta
-                const btnEditar = card.querySelector('.btn-editar-item');
-                btnEditar.addEventListener('click', (e) => {
+                card.querySelector('.btn-editar-item').addEventListener('click', (e) => {
                     e.stopPropagation();
+                    if (!isAuthenticated() && !requestLogin()) return;
                     activeCard = card;
                     pendingImageData = null;
                     inputFile.value = '';
@@ -404,11 +406,13 @@
                 });
             });
 
-            // Activar/desactivar modo edición
             toggleAdminBtn.addEventListener('click', () => {
+                if (!document.body.classList.contains('edit-mode')) {
+                    if (!isAuthenticated() && !requestLogin()) return;
+                }
                 document.body.classList.toggle('edit-mode');
                 const active = document.body.classList.contains('edit-mode');
-                toggleAdminBtn.innerHTML = active ? '&#10003; Listo' : '&#9998; Editar catálogo';
+                toggleAdminBtn.innerHTML = active ? '&#10003; Salir de edición' : '&#9998; Editar catálogo';
             });
 
             function closeModal() {
@@ -427,26 +431,20 @@
                 const file = e.target.files[0];
                 if (!file) return;
                 const reader = new FileReader();
-                reader.onload = (ev) => {
-                    pendingImageData = ev.target.result;
-                };
+                reader.onload = (ev) => { pendingImageData = ev.target.result; };
                 reader.readAsDataURL(file);
             });
 
             form.addEventListener('submit', (e) => {
                 e.preventDefault();
-                if (!activeCard) return;
+                if (!activeCard || !isAuthenticated()) return;
 
                 const id = activeCard.dataset.id;
-                const newTitle = inputTitle.value.trim();
-                const newPrice = inputPrice.value.trim();
-                const newImage = pendingImageData || inputUrl.value.trim();
-
                 const allData = loadSaved();
                 allData[id] = {
-                    title: newTitle,
-                    price: newPrice,
-                    image: newImage
+                    title: inputTitle.value.trim(),
+                    price: inputPrice.value.trim(),
+                    image: pendingImageData || inputUrl.value.trim()
                 };
                 saveAll(allData);
                 applyCardData(activeCard, allData[id]);
@@ -454,12 +452,11 @@
             });
 
             resetItemBtn.addEventListener('click', () => {
-                if (!activeCard) return;
+                if (!activeCard || !isAuthenticated()) return;
                 const id = activeCard.dataset.id;
                 const allData = loadSaved();
                 delete allData[id];
                 saveAll(allData);
-
                 applyCardData(activeCard, {
                     title: activeCard.dataset.origTitle,
                     price: activeCard.dataset.origPrice,
